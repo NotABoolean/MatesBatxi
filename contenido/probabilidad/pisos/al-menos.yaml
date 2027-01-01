@@ -1,0 +1,66 @@
+nombre: Cuenta lo contrario
+tema: Al menos uno
+planta: 3
+necesita: [repetir]
+idea: >-
+  «Al menos uno» son muchos casos: uno, dos, tres, todos. Lo contrario es un solo caso: ninguno.
+  Calcula ese y réstalo de 1.
+figura:
+  tipo: casos
+  veces: 4
+  reto: Tiras cuatro veces. Estas son las 16 maneras de que salga. Marca «al menos un acierto» y luego lo contrario.
+  logrado: Son 15 casos contra 1. No todos son igual de probables, pero da lo mismo. Calculas uno y restas.
+ejemplo:
+  datos: {p: 0.3, n: 3}
+  enunciado: >-
+    Plantas [[n]] semillas. Cada una brota con probabilidad [[p]], hagan lo que hagan las demás.
+    ¿Qué probabilidad hay de que brote al menos una?
+  lineas:
+    - ["Lo contrario: no brota ninguna. Una no brota con probabilidad [[1-p]].", "$[[1-p]]^{[[n]]} = [[(1-p)**n]]$"]
+    - ["Réstalo de 1.", "$1 - [[(1-p)**n]] = [[1-(1-p)**n]]$"]
+practicas:
+  guiada:
+    datos: {p: [0.1, 0.2, 0.3, 0.4, 0.5], n: [2, 3]}
+    modelo: {repite: {veces: n, acierto: p}}
+    enunciado: >-
+      Cada caja de cereales trae premio con probabilidad [[p]], y lo que trae una no influye en las demás. Compras [[n]].
+      ¿Qué probabilidad hay de que te toque al menos un premio?
+    hecho:
+      - "Una caja sin premio: $1 - [[p]] = [[1-p]]$"
+      - "Ninguna con premio: $[[1-p]]^{[[n]]} = [[(1-p)**n]]$"
+    pasos:
+      - tipo: numero
+        pregunta: Falta volver a lo que te preguntan.
+        antes: "$1 - [[(1-p)**n]] =$"
+        resultado: 1-(1-p)**n
+        comprueba: P(sale >= 1)
+        errores:
+          - si: (1-p)**n
+            di: Eso es que no te toque nada. Te falta restarlo de 1.
+        pista: Todo suma 1. Si «ninguno» es [[(1-p)**n]], «al menos uno» es lo que falta hasta 1.
+        resuelto: "$1 - [[(1-p)**n]] = [[1-(1-p)**n]]$"
+  sola:
+    datos: {p: [0.2, 0.3, 0.4], n: [3, 4, 5]}
+    modelo: {repite: {veces: n, acierto: p}}
+    enunciado: >-
+      Cada noche el vecino toca la batería con probabilidad [[p]], pase lo que pase las demás noches.
+      ¿Qué probabilidad hay de que la toque al menos una de las próximas [[n]] noches?
+    pasos:
+      - tipo: numero
+        pregunta: Todo tuyo. Empieza por lo contrario.
+        resultado: 1-(1-p)**n
+        comprueba: P(sale >= 1)
+        errores:
+          - si: n*p
+            di: Has sumado [[p]] una vez por noche. Si toca dos noches, lo cuentas dos veces. Ve por lo contrario.
+          - si: (1-p)**n
+            di: Eso es que no toque ninguna noche. Te falta restarlo de 1.
+          - si: p**n
+            di: Eso es que toque todas las noches. «Al menos una» pide bastante menos.
+          - si: 1-p**n
+            di: Lo contrario de «al menos una» no es «todas». Es «ninguna».
+        pista: Lo contrario es que no toque ninguna. Una noche en silencio tiene probabilidad [[1-p]].
+        resuelto: "Ninguna noche: $[[1-p]]^{[[n]]} [[(1-p)**n|=]]$. Al menos una: $1 - [[1-p]]^{[[n]]} [[1-(1-p)**n|=]]$"
+fuera:
+  nombre: "Marea Verde, Matemáticas II: binomial (p. 487)"
+  url: https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=487

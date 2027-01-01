@@ -1,0 +1,79 @@
+nombre: ¿En qué orden?
+tema: Binomial
+planta: 3
+necesita: [repetir]
+idea: >-
+  «Exactamente 2 de 4» puede salir de varias maneras, según en qué orden caigan.
+  Si ninguna vez influye en las demás, todas esas maneras tienen la misma probabilidad. Calcula una, cuenta cuántas hay y multiplica.
+notacion: >-
+  Se llama binomial. En una calculadora científica, las maneras de colocar 2 aciertos en 4 tiros son 4 nCr 2.
+  Se escriben $\binom{4}{2} = 6$. Si en vez de la probabilidad te dan una letra, se hace igual y la letra se queda:
+  4 aciertos en 5 tiros son $5 \cdot p^4 \cdot (1 - p)$.
+figura:
+  tipo: ordenes
+  veces: 4
+  aciertos: 2
+  si: dentro
+  "no": fuera
+  reto: Cuatro tiros, dos dentro. Enciende dos y añádelo. Busca todas las maneras distintas.
+  logrado: Son 6 y no hay más. Es lo que dice la calculadora con 4 nCr 2.
+ejemplo:
+  datos: {p: 0.3, n: 4, k: 2}
+  enunciado: >-
+    Metes un tiro el [[p|%]] de las veces, sin que uno influya en el siguiente. Tiras [[n]].
+    ¿Qué probabilidad hay de meter exactamente [[k]]?
+  lineas:
+    - ["Una manera: dentro, dentro, fuera, fuera.", "$[[p]] \\cdot [[p]] \\cdot [[1-p]] \\cdot [[1-p]] = [[p]]^{[[k]]} \\cdot [[1-p]]^{[[n-k]]} = [[p**k*(1-p)**(n-k)]]$"]
+    - ["¿Cuántas maneras hay?", "$\\binom{[[n]]}{[[k]]} = [[C(n,k)]]$"]
+    - ["Multiplica.", "$[[C(n,k)]] \\cdot [[p**k*(1-p)**(n-k)]] = [[C(n,k)*p**k*(1-p)**(n-k)]]$"]
+practicas:
+  guiada:
+    datos: {p: [0.1, 0.2, 0.3, 0.4], n: [3, 4, 5]}
+    modelo: {repite: {veces: n, acierto: p}}
+    enunciado: >-
+      En un cruce, cada coche gira a la derecha con probabilidad [[p]], sin mirar qué hacen los demás. Llegan [[n]] coches.
+      ¿Qué probabilidad hay de que gire a la derecha exactamente uno?
+    hecho:
+      - "Una manera, gira solo el primero: $[[p]] \\cdot [[1-p]]^{[[n-1]]} [[p*(1-p)**(n-1)|=]]$"
+    pasos:
+      - tipo: numero
+        pregunta: Multiplica eso por las maneras que hay de que gire solo uno.
+        resultado: n*p*(1-p)**(n-1)
+        comprueba: P(sale == 1)
+        errores:
+          - si: p*(1-p)**(n-1)
+            di: Esa es una sola manera, la de que gire el primero. También puede girar solo el segundo, o el tercero.
+          - si: n*p
+            di: Has multiplicado [[n]] por [[p]]. Eso dice cuántos giran de media. Faltan los que no giran.
+          - si: n
+            di: Sí, son [[n]] maneras. Ahora multiplícalas por lo que vale cada una.
+        pista: Puede girar cualquiera de los [[n]] coches, así que son [[n]] maneras. Multiplica [[n]] por [[p*(1-p)**(n-1)|~]].
+        resuelto: "Hay [[n]] maneras: $[[n]] \\cdot [[p]] \\cdot [[1-p]]^{[[n-1]]} [[n*p*(1-p)**(n-1)|=]]$"
+  sola:
+    datos: {n: [4, 5, 6, 7], k: [1, 2, 3]}
+    condiciones: [k < n]
+    modelo: {repite: {veces: n, acierto: 0.25}}
+    enunciado: >-
+      Un test tiene [[n]] preguntas. Cada una tiene cuatro opciones y solo una es correcta. Contestas todo a ciegas.
+      ¿Qué probabilidad hay de acertar exactamente [[k]]?
+    pasos:
+      - tipo: numero
+        pregunta: Todo tuyo.
+        resultado: C(n,k)*0.25**k*0.75**(n-k)
+        comprueba: P(sale == k)
+        errores:
+          - si: 0.25**k*0.75**(n-k)
+            di: Esa es una sola manera. Hay [[C(n,k)]] maneras de repartir los aciertos entre las [[n]] preguntas.
+          - si: k/n
+            di: Has dividido [[k]] entre [[n]]. Eso es qué parte aciertas, no la probabilidad de que pase.
+          - si: C(n,k-1)*0.25**(k-1)*0.75**(n-k+1)
+            cuando: k > 1
+            di: Eso es acertar exactamente [[k-1]]. Te piden [[k]].
+          - si: C(n,k)*(k*(k-1))*0.25**k*0.75**(n-k)
+            cuando: k > 1
+            di: Has contado de más. Acertar la primera y la tercera es lo mismo que acertar la tercera y la primera.
+        pista: Acertar a ciegas una pregunta es 0,25 y fallarla 0,75. Calcula una manera, cuenta con [[n]] nCr [[k]] y multiplica.
+        resuelto: "$\\binom{[[n]]}{[[k]]} \\cdot 0.25^{[[k]]} \\cdot 0.75^{[[n-k]]} [[C(n,k)*0.25**k*0.75**(n-k)|=]]$"
+fuera:
+  nombre: "Marea Verde, Matemáticas II: binomial (p. 487)"
+  url: https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=487

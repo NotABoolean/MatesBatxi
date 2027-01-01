@@ -1,0 +1,102 @@
+nombre: El cajón de los calcetines
+planta: 1
+como: Se parece al de junio de 2024, serie 1.
+datos:
+  n: [4, 5, 6, 7]
+  g: [2, 3, 4, 5]
+condiciones:
+  - n > g
+modelo:
+  saca: {bolas: {negro: n, gris: g}, veces: 2}
+enunciado: >-
+  En un cajón hay [[n]] calcetines negros y [[g]] grises, todos sueltos.
+  Sacas dos a oscuras, uno detrás de otro, sin devolver el primero.
+apuesta:
+  pregunta: ¿Qué probabilidad hay de que los dos sean del mismo color?
+  valor: (n*(n-1)+g*(g-1))/((n+g)*(n+g-1))
+  comprueba: P(iguales)
+  remate: A oscuras, salir de casa conjuntado es cuestión de suerte. Con la luz encendida mejora bastante.
+apartados:
+  - letra: a
+    pregunta: ¿Qué probabilidad hay de que el primero sea negro?
+    puntos: 0.5
+    pasos:
+      - tipo: numero
+        puntos: 0.5
+        piso: condicionada
+        pregunta: Casos que te sirven, entre todos los casos. Puedes escribir una fracción.
+        fraccion: true
+        resultado: n/(n+g)
+        comprueba: P(1 negro)
+        errores:
+          - si: n
+            di: Esos son los negros. Falta dividirlos entre todos, que son [[n+g]].
+          - si: n/g
+            di: Has comparado negros con grises. Abajo va el total del cajón, [[n+g]].
+          - si: 1/2
+            di: Hay dos colores, pero no la misma cantidad de cada uno. Cuenta calcetines, no colores.
+          - si: 1/(n+g)
+            di: Esa es la probabilidad de sacar un calcetín concreto. Te sirve cualquiera de los [[n]] negros.
+        pista: En el cajón hay [[n]] + [[g]] = [[n+g]] calcetines. Divide los negros, [[n]], entre todos.
+        resuelto: "$\\frac{[[n]]}{[[n+g]]} [[n/(n+g)|=]]$"
+  - letra: b
+    pregunta: ¿Y de que los dos sean del mismo color?
+    puntos: 0.75
+    pasos:
+      - tipo: elige
+        puntos: 0.25
+        piso: condicionada
+        pregunta: Supón que el primero ha salido negro. ¿Qué probabilidad hay de que el segundo también lo sea?
+        opciones:
+          - texto: "$\\frac{[[n-1]]}{[[n+g-1]]}$"
+            bien: true
+            di: Queda un negro menos y también un calcetín menos.
+          - texto: "$\\frac{[[n]]}{[[n+g]]}$"
+            di: Eso valdría si hubieras devuelto el primero. Lo tienes en la mano.
+          - texto: "$\\frac{[[n-1]]}{[[n+g]]}$"
+            di: Has quitado el negro de arriba, pero abajo también falta. En el cajón quedan [[n+g-1]].
+          - texto: "$\\frac{[[n]]}{[[n+g-1]]}$"
+            di: Abajo bien, queda uno menos. Pero el que falta era negro, así que arriba también baja.
+      - tipo: elige
+        puntos: 0.25
+        piso: total
+        pregunta: ¿Por qué caminos puedes acabar con dos del mismo color?
+        opciones:
+          - texto: Negro y negro, o gris y gris
+            bien: true
+            di: Dos caminos. Dentro de cada uno se multiplica y entre ellos se suma.
+          - texto: Solo negro y negro
+            di: Dos grises también son del mismo color. Falta un camino.
+          - texto: Negro y gris, o gris y negro
+            di: Esos son los de distinto color. Es justo lo contrario.
+      - tipo: numero
+        puntos: 0.25
+        piso: total
+        pregunta: Calcula los dos caminos y súmalos.
+        fraccion: true
+        antes: "$\\frac{[[n]]}{[[n+g]]} \\cdot \\frac{[[n-1]]}{[[n+g-1]]} + \\frac{[[g]]}{[[n+g]]} \\cdot \\frac{[[g-1]]}{[[n+g-1]]} =$"
+        resultado: (n*(n-1)+g*(g-1))/((n+g)*(n+g-1))
+        comprueba: P(iguales)
+        errores:
+          - si: n*(n-1)/((n+g)*(n+g-1))
+            di: Ese es solo el camino de los dos negros. Falta el de los dos grises.
+            baja: total
+          - si: 2*n*g/((n+g)*(n+g-1))
+            di: Esa es la probabilidad de que salgan de distinto color.
+        pista: "Sin fracciones, en la calculadora: [[n]] ÷ [[n+g]] × [[n-1]] ÷ [[n+g-1]] + [[g]] ÷ [[n+g]] × [[g-1]] ÷ [[n+g-1]]."
+        resuelto: "$\\frac{[[n*(n-1)+g*(g-1)]]}{[[(n+g)*(n+g-1)]]} [[(n*(n-1)+g*(g-1))/((n+g)*(n+g-1))|=]]$"
+palabra:
+  pregunta: ¿Qué palabras del enunciado te avisaban de que la segunda vez no es igual que la primera?
+  opciones:
+    - texto: «Sin devolver el primero»
+      bien: true
+      di: En el examen, en catalán, dirá «sense reemplaçament». La segunda vez queda uno menos.
+    - texto: «A oscuras»
+      di: Eso dice que sacas al azar. No dice que la segunda vez sea distinta.
+    - texto: «Todos sueltos»
+      di: Eso solo dice que cada calcetín va por libre.
+redaccion:
+  - ["Llamo $N_1$ y $N_2$ a que el primero y el segundo sean negros, y $G_1$ y $G_2$ a que sean grises. a) Hay [[n]] negros de un total de [[n+g]], así que $P(N_1) = \\frac{[[n]]}{[[n+g]]} [[n/(n+g)|=]]$.", 0.5]
+  - ["b) Como no se devuelve el primero, $P(N_2 \\mid N_1) = \\frac{[[n-1]]}{[[n+g-1]]}$. Con los grises, $P(G_1) = \\frac{[[g]]}{[[n+g]]}$ y $P(G_2 \\mid G_1) = \\frac{[[g-1]]}{[[n+g-1]]}$.", 0.25]
+  - ["Son del mismo color si salen dos negros o dos grises: $P(\\text{iguales}) = P(N_1) \\cdot P(N_2 \\mid N_1) + P(G_1) \\cdot P(G_2 \\mid G_1)$.", 0.25]
+  - ["$P(\\text{iguales}) = \\frac{[[n]]}{[[n+g]]} \\cdot \\frac{[[n-1]]}{[[n+g-1]]} + \\frac{[[g]]}{[[n+g]]} \\cdot \\frac{[[g-1]]}{[[n+g-1]]} [[(n*(n-1)+g*(g-1))/((n+g)*(n+g-1))|=]]$", 0.25]

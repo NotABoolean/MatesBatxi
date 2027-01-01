@@ -1,0 +1,25 @@
+# El examen de Matemáticas a escala: ancho = puntos, alto = pisos.
+# Lo que aún no está construido enlaza a un libro libre para no dejar a nadie esperando.
+- id: probabilidad
+  nombre: Probabilidad
+  puntos: 1.5
+  abierta: true
+  plantas: [De los que, Los caminos, Repetir]
+- id: sistemas
+  nombre: Sistemas y matrices
+  puntos: 2.5
+  plantas:
+    - {nombre: Gauss, para: Resolver sistemas de tres incógnitas, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas_I.pdf#page=93", donde: "Marea Verde I, p. 93"}
+    - {nombre: Matrices, para: Operar con matrices y calcular determinantes, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=7", donde: "Marea Verde II, p. 7"}
+    - {nombre: Parámetro, para: Decidir cuántas soluciones hay según el valor de una letra, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=89", donde: "Marea Verde II, p. 89"}
+- id: analisis
+  nombre: Análisis
+  puntos: 6
+  plantas:
+    - {nombre: La recta, para: Escribir la ecuación de una recta, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas_I.pdf#page=207", donde: "Marea Verde I, p. 207"}
+    - {nombre: Límites, para: Saber si una función se rompe y hacia dónde va, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas_I.pdf#page=317", donde: "Marea Verde I, p. 317"}
+    - {nombre: Derivada, para: Medir cuánto cambia una función, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas_I.pdf#page=353", donde: "Marea Verde I, p. 353"}
+    - {nombre: Tangente y máximos, para: "Encontrar rectas tangentes, subidas y bajadas", url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=269", donde: "Marea Verde II, p. 269"}
+    - {nombre: Optimizar, para: "Hacer algo lo más grande o lo más barato posible", url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=292", donde: "Marea Verde II, p. 292"}
+    - {nombre: Primitivas, para: Derivar hacia atrás, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=366", donde: "Marea Verde II, p. 366"}
+    - {nombre: Áreas, para: Medir superficies con integrales, url: "https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas%20II.pdf#page=395", donde: "Marea Verde II, p. 395"}

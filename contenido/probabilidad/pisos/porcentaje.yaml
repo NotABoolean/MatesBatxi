@@ -1,0 +1,73 @@
+nombre: Un 5 % es 0,05
+tema: Porcentajes
+planta: 0
+necesita: []
+idea: >-
+  «Por ciento» quiere decir «de cada cien». El 5 % son 5 de cada 100: $\frac{5}{100} = 0.05$.
+  Son tres maneras de escribir lo mismo.
+figura:
+  tipo: cien
+  inicio: 30
+  meta: 7
+  reto: Mueve hasta el 7 % y mira dónde cae el 7 al escribirlo con coma.
+  logrado: El 7 % es 0,07. El 70 % es 0,70, o sea, 0,7. Un cero lo cambia todo.
+ejemplo:
+  datos: {p: 0.05, n: 600}
+  enunciado: En un pueblo de [[n]] vecinos, el [[p|%]] juega al ajedrez. ¿Cuántos son?
+  lineas:
+    - [Pasa el porcentaje a decimal., "$[[p|%]] = [[p]]$"]
+    - [Multiplica por el total., "$[[p]] \\cdot [[n]] = [[p*n]]$ vecinos"]
+  remate: "Al revés, se divide. Si te dicen que [[p*n]] vecinos son el [[p|%]], en el pueblo hay $\\frac{[[p*n]]}{[[p]]} = [[n]]$."
+practicas:
+  guiada:
+    datos: {p: [0.02, 0.03, 0.04, 0.06, 0.08], n: [200, 300, 400, 500, 900]}
+    enunciado: El [[p|%]] de [[n]] tornillos sale torcido. ¿Cuántos son?
+    hecho:
+      - "$[[p|%]] = [[p]]$"
+    pasos:
+      - tipo: numero
+        pregunta: Falta multiplicar.
+        antes: "$[[p]] \\cdot [[n]] =$"
+        resultado: p*n
+        comprueba: n/100 * (100*p)
+        unidad: tornillos
+        errores:
+          - si: 10*p*n
+            di: Has usado [[10*p]], que es el [[10*p|%]]. El [[p|%]] es [[p]], con un cero en medio.
+          - si: 100*p*n
+            di: Has multiplicado por [[100*p]]. Falta dividir entre 100.
+        pista: Multiplica [[p]] por [[n]]. Usa la calculadora, que en el examen también se puede.
+        resuelto: "$[[p]] \\cdot [[n]] = [[p*n]]$ tornillos."
+  sola:
+    datos: {p: [0.03, 0.07, 0.09, 0.15], n: [200, 300, 400, 600], q: [0.04, 0.1, 0.2], t: [150, 250, 350, 450, 500, 550, 650, 700]}
+    enunciado: De [[n]] llamadas, se corta el [[p|%]]. ¿Cuántas se cortan?
+    pasos:
+      - tipo: numero
+        pregunta: Todo tuyo.
+        resultado: p*n
+        comprueba: n/100 * (100*p)
+        unidad: llamadas
+        errores:
+          - si: 10*p*n
+            di: Has usado [[10*p]], que es el [[10*p|%]]. El [[p|%]] se escribe [[p]].
+          - si: 100*p*n
+            di: Has multiplicado por [[100*p]]. Falta dividir entre 100. No se pueden cortar más llamadas de las que hay.
+        pista: Primero pasa el [[p|%]] a decimal. Después multiplica por [[n]].
+        resuelto: "$[[p|%]] = [[p]]$ y $[[p]] \\cdot [[n]] = [[p*n]]$ llamadas."
+      - tipo: numero
+        pregunta: Ahora al revés. Otro día se cortan [[q*t]], y son el [[q|%]]. ¿Cuántas llamadas hubo ese día?
+        resultado: t
+        comprueba: (q*t) * 100 / (100*q)
+        unidad: llamadas
+        errores:
+          - si: q*q*t
+            di: Has multiplicado, y sale el [[q|%]] de las cortadas. Tiene que haber más llamadas en total que cortadas. Divide.
+          - si: t/10
+            di: Has dividido entre [[10*q]]. El [[q|%]] es [[q]].
+          - si: q*t/(100*q)
+            di: Has dividido entre [[100*q]], y eso es solo el 1 %. El total es cien veces más.
+        pista: "Del trozo al total se divide: [[q*t]] entre [[q]]."
+        resuelto: "$\\frac{[[q*t]]}{[[q]]} = [[t]]$ llamadas."
+fuera:
+  nombre: "Khan Academy: porcentajes y proporciones"
+  url: https://es.khanacademy.org/math/eb-1-semestre-bachillerato-nme/x223b7fb977f8199d:razones-y-proporciones/x223b7fb977f8199d:porcentajes-proporciones

@@ -1,0 +1,111 @@
+nombre: Darle la vuelta
+tema: Bayes
+planta: 2
+necesita: [condicionada, total]
+idea: >-
+  Un test detecta al 90 % de los enfermos. Te da positivo. ¿Estás enfermo al 90 %? No.
+  Ese 90 % habla de los enfermos: cuántos dan positivo. Tú preguntas por los positivos: cuántos están enfermos.
+notacion: >-
+  Se llama Bayes. Es dividir tu camino entre la suma de todos los que acaban en el mismo sitio.
+figura:
+  tipo: mil
+  modo: mueve
+  a: Enfermos
+  b: Sanos
+  si: Positivo
+  "no": Negativo
+  datos: {pa: 0.01, sa: 0.9, sb: 0.1}
+  maximo: 0.5
+  meta: 0.1
+  apuesta:
+    pregunta: >-
+      En un pueblo está enferma 1 de cada 100 personas. El test acierta 9 de cada 10 veces, con enfermos y con sanos.
+      A alguien le da positivo. ¿Qué probabilidad hay de que esté enfermo?
+    valor: pa*sa/(pa*sa+(1-pa)*sb)
+  reto: Mueve cuántos enfermos hay hasta que un positivo sea cara o cruz, el 50 %.
+  logrado: Con 100 enfermos de cada 1000 hay 90 positivos enfermos y 90 positivos sanos. El test es el mismo. Ha cambiado la gente.
+ejemplo:
+  datos: {r: 0.02, s: 0.9, f: 0.05}
+  enunciado: >-
+    El [[r|%]] de las noches alguien intenta robar un coche. Si hay robo, la alarma suena el [[s|%]] de las veces.
+    Si no lo hay, también suena el [[f|%]] de las noches. Está sonando. ¿Qué probabilidad hay de que sea un robo?
+  doble: {de: noches, a: con robo, b: tranquilas, si: suena, "no": callada, juntos: suenan en total, pa: r, sa: s, sb: f}
+  lineas:
+    - ["De 1000 noches, en [[1000*r]] hay robo y en [[1000*(1-r)]] no. ¿Cuántas suena?", "$[[1000*r]] \\cdot [[s]] + [[1000*(1-r)]] \\cdot [[f]] = [[1000*r*s]] + [[1000*(1-r)*f]] = [[1000*(r*s+(1-r)*f)]]$"]
+    - ["De esas, ¿cuántas son de robo?", "$\\frac{[[1000*r*s]]}{[[1000*(r*s+(1-r)*f)]]} [[r*s/(r*s+(1-r)*f)|=]]$"]
+    - ["En el examen, lo mismo con probabilidades. Primero, que suene.", "$P(\\text{suena}) = [[r]] \\cdot [[s]] + [[1-r]] \\cdot [[f]] = [[r*s+(1-r)*f]]$"]
+    - ["Después, la fórmula de Bayes. Escribirla ya puntúa.", "$P(\\text{robo} \\mid \\text{suena}) = \\frac{P(\\text{robo}) \\cdot P(\\text{suena} \\mid \\text{robo})}{P(\\text{suena})} = \\frac{[[r]] \\cdot [[s]]}{[[r*s+(1-r)*f]]} [[r*s/(r*s+(1-r)*f)|=]]$"]
+  remate: Un 27 %. Por eso nadie se asoma cuando suena la alarma de un coche.
+practicas:
+  guiada:
+    datos: {a: [0.1, 0.2, 0.3], s: [0.7, 0.8, 0.9], f: [0.4, 0.5, 0.6]}
+    modelo:
+      arbol:
+        - {rama: Falsa, p: a, luego: [{rama: Cinco, p: s}, {rama: Menos, p: 1-s}]}
+        - {rama: De verdad, p: 1-a, luego: [{rama: Cinco, p: f}, {rama: Menos, p: 1-f}]}
+    enunciado: >-
+      El [[a|%]] de las reseñas de una tienda son falsas. Dan cinco estrellas el [[s|%]] de las falsas y el [[f|%]]
+      de las de verdad. Lees una reseña con cinco estrellas. ¿Qué probabilidad hay de que sea falsa?
+    doble: {de: reseñas, a: falsas, b: de verdad, si: cinco estrellas, "no": menos, juntos: de cinco estrellas, pa: a, sa: s, sb: f}
+    pasos:
+      - tipo: numero
+        pregunta: La que lees es una de las de abajo del todo. ¿Qué parte de esas son falsas?
+        antes: "$\\frac{[[1000*a*s]]}{[[1000*(a*s+(1-a)*f)]]} =$"
+        resultado: a*s/(a*s+(1-a)*f)
+        comprueba: P(Falsa|Cinco)
+        errores:
+          - si: s
+            di: Eso es al revés. De las falsas, cuántas llevan cinco estrellas. Te preguntan por las de cinco estrellas.
+          - si: a*s
+            di: Has dividido entre las 1000. Ya sabes que tiene cinco estrellas, así que el total son [[1000*(a*s+(1-a)*f)]].
+        pista: Arriba las falsas con cinco estrellas, [[1000*a*s]]. Abajo todas las de cinco estrellas, [[1000*(a*s+(1-a)*f)]].
+        resuelto: "$\\frac{[[1000*a*s]]}{[[1000*(a*s+(1-a)*f)]]} [[a*s/(a*s+(1-a)*f)|=]]$"
+  sola:
+    datos: {a: [0.2, 0.3, 0.4], s: [0.7, 0.8, 0.9], f: [0.4, 0.5, 0.6]}
+    modelo:
+      arbol:
+        - {rama: Practicó, p: a, luego: [{rama: Aprueba, p: s}, {rama: Suspende, p: 1-s}]}
+        - {rama: No practicó, p: 1-a, luego: [{rama: Aprueba, p: f}, {rama: Suspende, p: 1-f}]}
+    enunciado: >-
+      En una academia, el [[a|%]] de la gente practica con exámenes de otros años. Aprueba el [[s|%]] de los que practican
+      y el [[f|%]] de los que no. Una persona ha aprobado. ¿Qué probabilidad hay de que hubiera practicado?
+    pasos:
+      - tipo: cuantos
+        pregunta: Imagina 1000 personas de la academia. ¿Cuántas practicaron y aprobaron, y cuántas aprobaron en total?
+        arriba: {son: 1000*a*s, comprueba: 1000*P(Practicó y Aprueba), nombre: practicaron y aprobaron}
+        abajo: {son: 1000*(a*s+(1-a)*f), comprueba: 1000*P(Aprueba), nombre: aprobaron en total}
+        errores:
+          - en: arriba
+            si: 1000*a
+            di: Esas son todas las que practicaron. Algunas suspendieron, cuenta solo las que aprobaron.
+          - en: arriba
+            si: 1000*(1-a)*f
+            di: Esas aprobaron sin practicar. Arriba van las que practicaron.
+          - en: abajo
+            si: 1000
+            di: Las 1000 son toda la academia. Sabes que ha aprobado, así que cuenta solo a quien aprobó.
+          - en: abajo
+            si: 1000*(1-a)*f
+            di: Esas aprobaron sin practicar. Suma las que practicaron y aprobaron.
+          - en: abajo
+            si: 1000*a
+            di: Esas son las que practicaron. Abajo va lo que ya sabes, que ha aprobado.
+        pista: "Practican [[1000*a]] y no practican [[1000*(1-a)]]. Mira cuántas aprueban de cada grupo."
+        resuelto: "Practicaron y aprobaron $[[1000*a]] \\cdot [[s]] = [[1000*a*s]]$. Aprobaron sin practicar $[[1000*(1-a)]] \\cdot [[f]] = [[1000*(1-a)*f]]$. En total, [[1000*(a*s+(1-a)*f)]]."
+      - tipo: numero
+        pregunta: Y eso, en probabilidad.
+        antes: "$\\frac{[[1000*a*s]]}{[[1000*(a*s+(1-a)*f)]]} =$"
+        resultado: a*s/(a*s+(1-a)*f)
+        comprueba: P(Practicó|Aprueba)
+        errores:
+          - si: a*s
+            di: Has dividido entre las 1000. El total son solo las que aprobaron.
+            baja: condicionada
+          - si: a*s+(1-a)*f
+            di: Esa es la probabilidad de aprobar. Va abajo. Arriba van las que practicaron y aprobaron.
+        pista: Divide las que practicaron y aprobaron entre todas las que aprobaron.
+        resuelto: "$\\frac{[[1000*a*s]]}{[[1000*(a*s+(1-a)*f)]]} [[a*s/(a*s+(1-a)*f)|=]]$"
+        bien: Practicaba el [[a|%]]. Entre quienes aprueban, el [[100*a*s/(a*s+(1-a)*f)|0]] %.
+fuera:
+  nombre: "Marea Verde, Matemáticas I: Bayes con árbol, tabla y árbol (p. 424)"
+  url: https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas_I.pdf#page=424

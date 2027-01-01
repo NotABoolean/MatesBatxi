@@ -1,0 +1,105 @@
+# Ejercicios oficiales. Aquí no se copia ningún enunciado: se enlaza y se comprueba el resultado.
+# «oficial» es lo que dice la corrección (o el recopilatorio resuelto, en las series de reserva).
+- id: 2026-sep-2
+  cuando: Septiembre de 2026, serie 2
+  que: Ejercicio 3, apartados 1 y 2
+  tema: Un parque eólico
+  enlaces:
+    - [En catalán, "https://img.beteve.cat/wp-content/uploads/2026/09/enunciat-matematiques-pau-selectivitat-setembre-2026-2026-09-03.pdf#page=6"]
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=4"]
+    - [Corrección oficial, "https://img.beteve.cat/wp-content/uploads/2026/09/correccio-matematiques-pau-selectivitat-setembre-2026-2026-09-03.pdf"]
+  apartados:
+    - {letra: "3.1", puntos: 0.75, pide: Que funcionen los diez, resultado: 0.9**10, oficial: 0.3486, pisos: [repetir]}
+    - {letra: "3.2", puntos: 0.75, pide: Que funcionen al menos dos, resultado: 1-0.1**10-10*0.9*0.1**9, oficial: 0.9999999909, pisos: [al-menos, binomial]}
+  nota: En el segundo sale casi 1. Escribe todas las cifras que te dé la calculadora.
+- id: 2026-jun-1
+  cuando: Junio de 2026, serie 1
+  que: Ejercicio 3, apartados 1 y 2
+  tema: Entradas para un concierto
+  enlaces:
+    - [En catalán, "https://img.beteve.cat/wp-content/uploads/2026/06/enunciat-matematiques-pau-selectivitat-2026-1.pdf#page=6"]
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=19"]
+    - [Corrección oficial, "https://img.beteve.cat/wp-content/uploads/2026/06/correccions-matematiques-pau-selectivitat-2026-a.pdf"]
+  apartados:
+    - {letra: "3.1", puntos: 0.75, pide: Personas con entrada, resultado: 24/0.16*(0.16+0.84*6/7*0.25), oficial: 51, unidad: personas, pisos: [arbol, total]}
+    - {letra: "3.2", puntos: 0.75, pide: Que lo intentara por internet, resultado: 0.84*6/7*0.75/(1-0.16-0.84*6/7*0.25), oficial: 0.82, pisos: [bayes]}
+- id: 2026-jun-5
+  cuando: Junio de 2026, serie 5
+  que: Ejercicio 3, apartados 1 y 2
+  tema: Leer y hacer deporte
+  enlaces:
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=36"]
+    - [Resuelto, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=43"]
+  apartados:
+    - {letra: "3.1", puntos: 0.75, pide: Que haga deporte cuatro horas o más, resultado: 0.6*0.7+0.4*0.5, oficial: 0.62, pisos: [total]}
+    - {letra: "3.2", puntos: 0.75, pide: Que lea dos libros o más, resultado: 0.6*0.3/(1-0.62), oficial: 0.4737, pisos: [bayes]}
+- id: 2025-sep-3
+  cuando: Septiembre de 2025, serie 3
+  que: Ejercicio 3, apartados a y b
+  tema: Una lesión de deportistas
+  enlaces:
+    - [En catalán, "https://img.beteve.cat/wp-content/uploads/2025/09/pau_mate25sl.pdf#page=6"]
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=51"]
+    - [Corrección oficial, "https://img.beteve.cat/wp-content/uploads/2025/09/pau_mate25st.pdf"]
+  apartados:
+    - {letra: a, puntos: 0.75, pide: Que tenga la lesión, resultado: 0.45*0.1+0.55*0.03, oficial: 0.0615, pisos: [total]}
+    - {letra: b, puntos: 0.75, pide: Que practique deportes de impacto, resultado: 0.45*0.1/(0.45*0.1+0.55*0.03), oficial: 0.7317, pisos: [bayes]}
+- id: 2025-jun-1
+  cuando: Junio de 2025, serie 1
+  que: Ejercicio 3, apartados a y b
+  tema: Piezas defectuosas
+  enlaces:
+    - [En catalán, "https://img.beteve.cat/wp-content/uploads/2025/06/enunciat-matematiques-2025.pdf#page=6"]
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=63"]
+    - [Corrección oficial, "https://img.beteve.cat/wp-content/uploads/2025/06/correccio-matematiques-2025.pdf"]
+  apartados:
+    - {letra: a, puntos: 0.75, pide: Que salga defectuosa, resultado: 0.6*0.05+0.4*0.03, oficial: 0.042, pisos: [total]}
+    - {letra: b, puntos: 0.75, pide: "Tu fórmula, con p = 0,5", resultado: "C(5,4)*0.5**4*0.5", oficial: 0.15625, pisos: [binomial]}
+  nota: El apartado b pide demostrar una fórmula. Para comprobar la tuya, calcula cuánto da con p = 0,5.
+- id: 2025-jun-4
+  cuando: Junio de 2025, serie 4
+  que: Ejercicio 3, apartados a y b
+  tema: Un filtro de correo
+  enlaces:
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=76"]
+    - [Resuelto, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=82"]
+  apartados:
+    - {letra: a, puntos: 0.75, pide: Que acabe en la carpeta de basura, resultado: 0.25*0.95+0.75*0.1, oficial: 0.3125, pisos: [total]}
+    - {letra: b, puntos: 0.75, pide: Parte de esa carpeta que no es basura, resultado: 0.75*0.1/(0.25*0.95+0.75*0.1), oficial: 0.24, pisos: [bayes]}
+- id: 2024-sep-3
+  cuando: Septiembre de 2024, serie 3
+  que: Ejercicio 4 entero
+  tema: Un aparato que detecta arritmias
+  enlaces:
+    - [En catalán, "https://img.beteve.cat/wp-content/uploads/2024/09/examen-matematiques-selectivitat-2024-setembre-040924.pdf#page=8"]
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=88"]
+    - [Corrección oficial, "https://img.beteve.cat/wp-content/uploads/2024/09/correccio-matematiques-selectivitat-2024-setembre-040924.pdf"]
+  apartados:
+    - {letra: a, puntos: 0.75, pide: Al menos una de las cuatro, resultado: 1-0.8**4, oficial: 0.5904, pisos: [al-menos]}
+    - {letra: b, puntos: 0.75, pide: Que el aparato dé positivo, resultado: 0.2*0.95+0.8*0.005, oficial: 0.194, pisos: [total]}
+    - {letra: c, puntos: 1, pide: Que tenga arritmia con resultado negativo, resultado: 0.2*0.05/(1-0.194), oficial: 0.012, pisos: [bayes]}
+  nota: Cuidado con el 0,5 % del enunciado. Es 0,005.
+- id: 2024-jun-1
+  cuando: Junio de 2024, serie 1
+  que: Ejercicio 4 entero
+  tema: Bolas con letras
+  enlaces:
+    - [En catalán, "https://img.beteve.cat/wp-content/uploads/2024/06/examen-matematiques-selectivitat-2024-050624.pdf#page=8"]
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=101"]
+    - [Corrección oficial, "https://img.beteve.cat/wp-content/uploads/2024/06/correccio-matematiques-selectivitat-2024-050624.pdf"]
+  apartados:
+    - {letra: "a, primera", puntos: 0.5, pide: Que la primera sea A o E, resultado: 3/9, oficial: 0.333, pisos: [condicionada]}
+    - {letra: "a, segunda", puntos: 0.75, pide: Que las dos sean distintas, resultado: 1-2*(2/9)*(1/8), oficial: 0.944, pisos: [condicionada, total]}
+    - {letra: "b, primera", puntos: 0.5, pide: Ninguna A en cinco, resultado: (7/9)**5, oficial: 0.284, pisos: [repetir]}
+    - {letra: "b, segunda", puntos: 0.75, pide: Al menos dos A en cinco, resultado: 1-(7/9)**5-5*(2/9)*(7/9)**4, oficial: 0.308, pisos: [al-menos, binomial]}
+- id: 2024-jun-5
+  cuando: Junio de 2024, serie 5
+  que: Ejercicio 4 entero
+  tema: Un dado que decide si copias
+  enlaces:
+    - [En castellano, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=116"]
+    - [Resuelto, "https://www.ebaumatematicas.com/wp-content/uploads/2026/09/Mates-II_EBAU_Cataluna_2017-2026.pdf#page=122"]
+  apartados:
+    - {letra: a, puntos: 0.75, pide: Que la solución sea correcta, resultado: 4/6*0.75+2/6*0.4, oficial: 0.633, pisos: [total]}
+    - {letra: b, puntos: 0.75, pide: Que lo resolviera ella, resultado: 4/6*0.75/(4/6*0.75+2/6*0.4), oficial: 0.7895, pisos: [bayes]}
+    - {letra: c, puntos: 1, pide: Al menos cuatro de cinco, resultado: 5*(19/30)**4*(11/30)+(19/30)**5, oficial: 0.396, pisos: [binomial]}

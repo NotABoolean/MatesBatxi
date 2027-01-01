@@ -1,0 +1,142 @@
+nombre: La segunda vuelta
+planta: 2
+como: Se parece al de junio de 2026, serie 1. Es de los difíciles.
+datos:
+  a: [0.1, 0.2, 0.3, 0.4]
+  b: [0.5, 0.6, 0.8]
+  c: [0.2, 0.25, 0.3, 0.4]
+  m: [10, 12, 15, 18, 20, 24, 25, 30, 36, 45, 50, 60]
+condiciones: # que nadie quede partido por la mitad
+  - m/a % 1 == 0
+  - m/a*(1-a)*b % 1 == 0
+  - m/a <= 300
+modelo:
+  arbol:
+    - {rama: Entra en junio, es: Tiene plaza, p: a}
+    - rama: Se queda fuera
+      p: 1-a
+      luego:
+        - {rama: Lo intenta, p: b, luego: [{rama: Tiene plaza, p: c}, {rama: Sin plaza, p: 1-c}]}
+        - {rama: No lo intenta, es: Sin plaza, p: 1-b}
+enunciado: >-
+  A unas prácticas se presenta mucha gente. En junio entran [[m]] personas, que son el [[a|%]].
+  De los que se quedan fuera, el [[b|%]] lo intenta otra vez en septiembre, y de esos entra el [[c|%]].
+apuesta:
+  pregunta: Te cruzas con alguien que al final se ha quedado sin plaza. ¿Qué probabilidad hay de que lo intentara en septiembre?
+  valor: (1-a)*b*(1-c)/(1-a-(1-a)*b*c)
+  comprueba: P(Lo intenta|Sin plaza)
+  remate: Quedarse fuera no quiere decir que no lo intentara. Casi nunca lo pone en el currículum.
+apartados:
+  - letra: a
+    pregunta: ¿Cuántas personas han conseguido plaza, contando las dos convocatorias?
+    puntos: 0.75
+    pasos:
+      - tipo: arbol
+        puntos: 0.25
+        piso: arbol
+        pregunta: Coloca los datos. Este árbol tiene tres alturas, pero las reglas son las mismas.
+        rellena: [Entra en junio/Tiene plaza, Se queda fuera/Lo intenta, Se queda fuera/Lo intenta/Tiene plaza]
+        pista: Sigue el orden de la historia. Primero junio, luego quién lo intenta otra vez, luego quién entra.
+        bien: Las otras ramas salen solas, porque cada pareja suma 1.
+      - tipo: numero
+        puntos: 0.25
+        piso: total
+        pregunta: ¿Qué probabilidad hay de acabar con plaza? Suma los caminos que llegan a «Tiene plaza».
+        resultado: a+(1-a)*b*c
+        comprueba: P(Tiene plaza)
+        errores:
+          - si: (1-a)*b*c
+            di: Ese es solo el camino de septiembre. Los que entraron en junio también tienen plaza.
+            baja: total
+          - si: a+b*c
+            di: En el segundo camino te falta la primera rama. En septiembre solo están los que se quedaron fuera, [[1-a]].
+            baja: arbol
+          - si: a+c
+            di: El [[c|%]] es de los que lo intentan en septiembre, no de todos. Recorre el camino entero.
+            baja: arbol
+        pista: "Un camino es entrar en junio, [[a]]. El otro son tres ramas seguidas: $[[1-a]] \\cdot [[b]] \\cdot [[c]]$."
+        resuelto: "$[[a]] + [[1-a]] \\cdot [[b]] \\cdot [[c]] = [[a]] + [[(1-a)*b*c]] = [[a+(1-a)*b*c]]$"
+      - tipo: numero
+        puntos: 0.25
+        piso: porcentaje
+        pregunta: "Las [[m]] personas de junio son el [[a|%]]. ¿Cuántas personas son el [[a+(1-a)*b*c|%]]?"
+        resultado: m/a*(a+(1-a)*b*c)
+        comprueba: m/P(Entra en junio)*P(Tiene plaza)
+        unidad: personas
+        errores:
+          - si: m/a
+            di: Esas son todas las que se presentaron. Te piden solo las que tienen plaza.
+          - si: m/a*(1-a)*b*c
+            di: Esas son las que entraron en septiembre. Suma las de junio.
+        pista: Averigua primero cuánta gente se presentó. Del trozo al total se divide, [[m]] entre [[a]]. Después, el [[a+(1-a)*b*c|%]] de esa gente.
+        resuelto: "Se presentaron $\\frac{[[m]]}{[[a]]} = [[m/a]]$. Con plaza, $[[m/a]] \\cdot [[a+(1-a)*b*c]] = [[m/a*(a+(1-a)*b*c)]]$."
+  - letra: b
+    pregunta: Eliges al azar a alguien que, después de septiembre, sigue sin plaza. ¿Qué probabilidad hay de que lo intentara en septiembre?
+    puntos: 0.75
+    pasos:
+      - tipo: elige
+        puntos: 0.25
+        piso: condicionada
+        pregunta: Sabes seguro que está sin plaza. ¿Qué hay que dividir?
+        opciones:
+          - texto: Los que lo intentaron y siguen sin plaza, entre todos los que están sin plaza
+            bien: true
+            di: Ese es el planteamiento, y ya puntúa. Tu camino, entre el nuevo total.
+          - texto: Los que lo intentaron y siguen sin plaza, entre todos los que se presentaron
+            di: Los que tienen plaza ya no cuentan. El total es más pequeño.
+          - texto: Los que lo intentaron y siguen sin plaza, entre todos los que lo intentaron
+            di: Eso es al revés. De los que lo intentan, cuántos se quedan fuera. Lo que sabes seguro es que está sin plaza.
+      - tipo: numero
+        puntos: 0.25
+        piso: condicionada
+        pregunta: Primero, lo de abajo. ¿Qué probabilidad hay de acabar sin plaza?
+        resultado: 1-(a+(1-a)*b*c)
+        comprueba: P(Sin plaza)
+        errores:
+          - si: 1-a
+            di: Esos son los que se quedaron fuera en junio. Algunos entraron en septiembre.
+          - si: (1-a)*(1-b)
+            di: Esos son los que no lo intentaron otra vez. También se quedaron sin plaza algunos que sí.
+        pista: Lo contrario de tener plaza. Y tener plaza ya lo has calculado.
+        resuelto: "$1 - [[a+(1-a)*b*c]] = [[1-(a+(1-a)*b*c)]]$"
+      - tipo: numero
+        puntos: 0.25
+        piso: bayes
+        pregunta: Ahora, lo de arriba. Lo intenta en septiembre y se queda sin plaza. Calcúlalo y divide.
+        resultado: (1-a)*b*(1-c)/(1-a-(1-a)*b*c)
+        comprueba: P(Lo intenta|Sin plaza)
+        errores:
+          - si: (1-a)*b*(1-c)
+            di: Ese es tu camino, contado sobre todo el mundo. Falta dividirlo entre los que están sin plaza.
+            baja: condicionada
+          - si: b
+            di: Ese dato es de los que se quedaron fuera en junio. Ahora miras a los que siguen fuera al final.
+            baja: bayes
+          - si: (1-a)*b/(1-a-(1-a)*b*c)
+            di: En tu camino falta la última rama, la de quedarse fuera también en septiembre, [[1-c]].
+            baja: arbol
+          - si: 1-c
+            di: Eso es al revés. De los que lo intentan en septiembre, cuántos se quedan fuera.
+            baja: bayes
+          - si: (1-a)*b*c/(1-a-(1-a)*b*c)
+            di: En tu camino has puesto [[c]], que es entrar. Quedarse fuera es [[1-c]].
+            baja: arbol
+        pista: "Tu camino son tres ramas: $[[1-a]] \\cdot [[b]] \\cdot [[1-c]] = [[(1-a)*b*(1-c)]]$. Divide entre [[1-(a+(1-a)*b*c)]]."
+        bien: Es Bayes con un árbol más alto. El método no cambia.
+        resuelto: "$\\frac{[[1-a]] \\cdot [[b]] \\cdot [[1-c]]}{[[1-(a+(1-a)*b*c)]]} = \\frac{[[(1-a)*b*(1-c)]]}{[[1-(a+(1-a)*b*c)]]} [[(1-a)*b*(1-c)/(1-a-(1-a)*b*c)|=]]$"
+palabra:
+  pregunta: ¿Qué parte del enunciado te obligaba a multiplicar por [[1-a]]?
+  opciones:
+    - texto: «De los que se quedan fuera»
+      bien: true
+      di: El [[b|%]] no es de todos. Es de los que se quedaron fuera, así que antes hay que pasar por esa rama.
+    - texto: «Se presenta mucha gente»
+      di: Eso no trae ningún dato. En el examen también hay frases que solo ambientan.
+    - texto: «Contando las dos convocatorias»
+      di: Eso te avisa de que hay que sumar dos caminos. Para multiplicar te avisaba otra frase.
+redaccion:
+  - ["Llamo $J$ a «entra en junio», $S$ a «lo intenta en septiembre» y $T$ a «acaba con plaza». $P(J) = [[a]]$ y $P(S) = (1 - [[a]]) \\cdot [[b]] = [[(1-a)*b]]$.", 0.25]
+  - ["a) Se llega por dos caminos, y de los que lo intentan en septiembre entra el [[c|%]]: $P(T) = [[a]] + [[(1-a)*b]] \\cdot [[c]] = [[a+(1-a)*b*c]]$.", 0.25]
+  - ["Si [[m]] personas son el [[a|%]], se presentaron $\\frac{[[m]]}{[[a]]} = [[m/a]]$. Acaban con plaza $[[m/a]] \\cdot [[a+(1-a)*b*c]] = [[m/a*(a+(1-a)*b*c)]]$ personas.", 0.25]
+  - ["b) Llamo $N$ a «acaba sin plaza». Por la fórmula de Bayes, $P(S \\mid N) = \\frac{P(S) \\cdot P(N \\mid S)}{P(N)}$.", 0.25]
+  - ["$P(N) = 1 - [[a+(1-a)*b*c]] = [[1-(a+(1-a)*b*c)]]$ y $P(N \\mid S) = 1 - [[c]] = [[1-c]]$, así que $P(S \\mid N) = \\frac{[[(1-a)*b]] \\cdot [[1-c]]}{[[1-(a+(1-a)*b*c)]]} [[(1-a)*b*(1-c)/(1-a-(1-a)*b*c)|=]]$.", 0.5]

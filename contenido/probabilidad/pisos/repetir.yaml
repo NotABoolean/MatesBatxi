@@ -1,0 +1,79 @@
+nombre: Una detrás de otra
+tema: Sucesos independientes
+planta: 3
+necesita: [arbol]
+idea: >-
+  Si lo que pasa una vez no influye en las demás, las veces son independientes.
+  Que salga bien cinco veces seguidas es avanzar por cinco ramas iguales: el mismo número, multiplicado por sí mismo.
+notacion: >-
+  Multiplicar un número por sí mismo se abrevia con una potencia: $0.9 \cdot 0.9 \cdot 0.9 = 0.9^3$.
+figura:
+  tipo: cadena
+  p: 0.9
+  maximo: 10
+  meta: 7
+  apuesta:
+    pregunta: Un plan tiene 10 pasos. Cada uno sale bien el 90 % de las veces, sin influir en los demás. ¿Qué probabilidad hay de que salgan bien los 10?
+    valor: 0.9**10
+  reto: Mueve el número de pasos. ¿Con cuántos es ya más fácil que falle alguno?
+  logrado: Con 7 pasos ya baja del 50 %. Cada paso, por separado, parecía casi seguro.
+ejemplo:
+  datos: {p: 0.5, n: 3}
+  enunciado: >-
+    Un semáforo está en verde el [[p|%]] del tiempo. Pasas por [[n]] que van cada uno a su aire.
+    ¿Qué probabilidad hay de pillar los [[n]] en verde?
+  lineas:
+    - ["Uno en verde.", "$[[p]]$"]
+    - ["Los tres, uno detrás de otro: multiplica los tres.", "$[[p]] \\cdot [[p]] \\cdot [[p]] = [[p]]^{[[n]]} = [[p**n]]$"]
+practicas:
+  guiada:
+    datos: {r: [3, 4, 5, 6, 7, 8], n: [2, 3, 4]}
+    modelo: {repite: {veces: n, acierto: r/10}}
+    enunciado: >-
+      En una bolsa hay [[r]] bolas rojas y [[10-r]] azules. Sacas una, la miras y la devuelves. Así, [[n]] veces.
+      ¿Qué probabilidad hay de que todas salgan rojas?
+    hecho:
+      - "Una roja: $\\frac{[[r]]}{10} = [[r/10]]$"
+      - "Como la devuelves, la bolsa está igual cada vez."
+    pasos:
+      - tipo: numero
+        pregunta: Falta repetirlo [[n]] veces.
+        antes: "$[[r/10]]^{[[n]]} =$"
+        resultado: (r/10)**n
+        comprueba: P(sale == n)
+        errores:
+          - si: n*r/10
+            di: Has multiplicado [[r/10]] por [[n]]. Es [[r/10]] por sí mismo, [[n]] veces.
+          - si: r/10
+            di: Eso es una sola bola. Con más bolas tiene que salir menos.
+          - si: C(r,n)/C(10,n)
+            cuando: r >= n
+            di: Eso sería sin devolver la bola. Aquí la bolsa está igual cada vez.
+        pista: En una calculadora científica, [[r/10]], la tecla xʸ (o ^) y [[n]].
+        bien: En el examen, en catalán, devolver la bola es «amb reemplaçament».
+        resuelto: "$[[r/10]]^{[[n]]} [[(r/10)**n|=]]$"
+  sola:
+    datos: {p: [0.1, 0.2, 0.3, 0.4], n: [2, 3, 4, 5]}
+    modelo: {repite: {veces: n, acierto: p}}
+    enunciado: >-
+      Cada día llueve con probabilidad [[p]], pase lo que pase los demás días.
+      ¿Qué probabilidad hay de que no llueva ninguno de los próximos [[n]] días?
+    pasos:
+      - tipo: numero
+        pregunta: Todo tuyo. Fíjate en qué se repite.
+        resultado: (1-p)**n
+        comprueba: P(sale == 0)
+        errores:
+          - si: p**n
+            di: Eso es que llueva los [[n]] días. Te piden que no llueva, y eso cada día tiene probabilidad [[1-p]].
+          - si: 1-p
+            di: Eso es un solo día sin lluvia. Faltan los demás.
+          - si: 1-p**n
+            di: Eso es que haya algún día sin lluvia. Te piden todos.
+          - si: 1-n*p
+            di: Has restado [[p]] una vez por día. Los días seguidos se multiplican, no se restan.
+        pista: Un día sin lluvia es 1 − [[p]] = [[1-p]]. Eso es lo que se repite [[n]] veces.
+        resuelto: "Un día sin lluvia: $1 - [[p]] = [[1-p]]$. Los [[n]] días: $[[1-p]]^{[[n]]} [[(1-p)**n|=]]$"
+fuera:
+  nombre: "Khan Academy: probabilidad de eventos compuestos"
+  url: https://es.khanacademy.org/math/eb-1-semestre-bachillerato-nme/x223b7fb977f8199d:probabilidad-y-estadistica/x223b7fb977f8199d:probabilidades-compuestas

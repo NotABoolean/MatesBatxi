@@ -1,0 +1,90 @@
+nombre: Por una rama se multiplica
+tema: Regla del producto
+planta: 0
+necesita: [porcentaje]
+idea: >-
+  El 25 % del 40 % no es el 65 %. Es un trozo de un trozo, así que sale más pequeño que los dos: $0.25 \cdot 0.4 = 0.1$.
+  Multiplicar por menos de 1 encoge.
+notacion: >-
+  Se dibuja con un árbol. Cada dato es una rama. Al avanzar de una rama a la siguiente se multiplica,
+  y las que salen del mismo punto suman 1.
+figura:
+  tipo: mil
+  modo: pasos
+  a: Va en bus
+  b: No va en bus
+  si: Llega tarde
+  datos: {pa: 0.4, sa: 0.25, sb: 0}
+  botones: [Separar a los que van en bus, Marcar a los que llegan tarde]
+  lecturas:
+    - 1000 personas, sin separar.
+    - "En bus van [[1000*pa]]. Son los cuadrados."
+    - "De esos [[1000*pa]], llegan tarde [[1000*pa*sa]]. Son los cuadrados llenos."
+  reto: Separa primero a los que van en bus. Después, de esos, marca a los que llegan tarde.
+  logrado: Son 100 de 1000, el 10 %. Un trozo de un trozo.
+ejemplo:
+  datos: {a: 0.4, b: 0.25}
+  modelo:
+    arbol:
+      - {rama: En bus, p: a, luego: [{rama: Tarde, p: b}, {rama: A tiempo, p: 1-b}]}
+      - {rama: De otra forma, p: 1-a}
+  enunciado: >-
+    El [[a|%]] de la clase va en bus. De los que van en bus, llega tarde el [[b|%]].
+    ¿Qué parte de toda la clase va en bus y llega tarde?
+  lineas:
+    - ["Primera rama: va en bus.", "$[[a]]$"]
+    - ["Segunda rama: de esos, llega tarde.", "$[[b]]$"]
+    - ["Una detrás de otra: multiplica.", "$[[a]] \\cdot [[b]] = [[a*b]]$"]
+  remate: El [[a*b|%]] de la clase. Las demás ramas salen solas, porque suman 1. Si va en bus el [[a|%]], de otra forma va el [[1-a|%]].
+practicas:
+  guiada:
+    datos: {a: [0.2, 0.3, 0.4, 0.5, 0.6], b: [0.1, 0.2, 0.25, 0.3, 0.4]}
+    modelo:
+      arbol:
+        - {rama: Móvil, p: a, luego: [{rama: Devuelto, p: b}, {rama: No devuelto, p: 1-b}]}
+        - {rama: Otro, p: 1-a}
+    enunciado: >-
+      El [[a|%]] de los pedidos se paga con el móvil. De esos, se devuelve el [[b|%]].
+      ¿Qué parte de todos los pedidos se paga con el móvil y se devuelve?
+    hecho:
+      - "Primera rama, móvil: $[[a]]$"
+      - "Segunda rama, devuelto: $[[b]]$"
+    pasos:
+      - tipo: numero
+        pregunta: Falta juntarlas.
+        antes: "$[[a]] \\cdot [[b]] =$"
+        resultado: a*b
+        comprueba: P(Móvil y Devuelto)
+        errores:
+          - si: a+b
+            di: Has sumado. Un trozo de un trozo no puede salir más grande que el primer trozo, que era [[a]].
+          - si: b
+            di: Ese [[b]] cuenta solo a los que pagan con el móvil. Te piden la parte de todos los pedidos.
+        pista: Una rama detrás de otra. Multiplica [[a]] por [[b]].
+        resuelto: "$[[a]] \\cdot [[b]] = [[a*b]]$, el [[a*b|%]] de todos los pedidos."
+  sola:
+    datos: {a: [0.2, 0.3, 0.4, 0.5, 0.6], b: [0.1, 0.2, 0.3, 0.4, 0.7]}
+    modelo:
+      arbol:
+        - {rama: En casa, p: a, luego: [{rama: Pijama, p: b}, {rama: Vestido, p: 1-b}]}
+        - {rama: Oficina, p: 1-a}
+    enunciado: >-
+      En una empresa teletrabaja el [[a|%]] de la plantilla. De los que teletrabajan, el [[b|%]] lo hace en pijama.
+      ¿Qué parte de toda la plantilla teletrabaja en pijama?
+    pasos:
+      - tipo: numero
+        pregunta: Todo tuyo.
+        resultado: a*b
+        comprueba: P(En casa y Pijama)
+        errores:
+          - si: a+b
+            di: Has sumado. Saldrían más personas en pijama que personas en casa.
+          - si: b
+            di: Ese [[b]] es solo entre los que teletrabajan. Te piden la parte de toda la plantilla.
+          - si: a*(1-b)
+            di: Esos son los que teletrabajan vestidos. También existen, pero no te los piden.
+        pista: Pasa los dos porcentajes a decimal y multiplícalos.
+        resuelto: "$[[a]] \\cdot [[b]] = [[a*b]]$, el [[a*b|%]] de la plantilla."
+fuera:
+  nombre: "Khan Academy: probabilidad de eventos compuestos"
+  url: https://es.khanacademy.org/math/eb-1-semestre-bachillerato-nme/x223b7fb977f8199d:probabilidad-y-estadistica/x223b7fb977f8199d:probabilidades-compuestas

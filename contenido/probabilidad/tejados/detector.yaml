@@ -1,0 +1,145 @@
+nombre: El detector
+planta: 2
+como: Se parece a los de septiembre de 2024 y septiembre de 2025.
+datos:
+  ia: [0.1, 0.2, 0.3]
+  s: [0.8, 0.85, 0.9, 0.95]
+  f: [0.04, 0.05, 0.08, 0.1]
+modelo:
+  arbol:
+    - {rama: Hecho con IA, p: ia, luego: [{rama: Señalado, p: s}, {rama: Sin señalar, p: 1-s}]}
+    - {rama: Hecho sin IA, p: 1-ia, luego: [{rama: Señalado, p: f}, {rama: Sin señalar, p: 1-f}]}
+enunciado: >-
+  Un instituto pasa todos los trabajos por un detector de textos hechos con IA. El [[ia|%]] de los trabajos está hecho con IA,
+  y de esos el detector señala el [[s|%]]. También se equivoca: señala el [[f|%]] de los que están hechos sin IA.
+apuesta:
+  pregunta: El detector ha señalado un trabajo. ¿Qué probabilidad hay de que esté hecho con IA?
+  valor: ia*s/(ia*s+(1-ia)*f)
+  comprueba: P(Hecho con IA|Señalado)
+  remate: >-
+    De cada 100 trabajos señalados, unos [[100*(1-ia)*f/(ia*s+(1-ia)*f)|0]] están hechos sin IA.
+    El detector solo sabe decir sí o no.
+doble: {de: trabajos, a: de IA, b: sin IA, si: señalados, "no": pasan, juntos: señalados en total, pa: ia, sa: s, sb: f}
+apartados:
+  - letra: a
+    pregunta: Eliges un trabajo al azar. ¿Qué probabilidad hay de que el detector lo señale?
+    puntos: 0.75
+    pasos:
+      - tipo: arbol
+        puntos: 0.25
+        piso: arbol
+        pregunta: Coloca los datos en el árbol. Las ramas que faltan las pongo yo, porque las que salen del mismo punto suman 1.
+        rellena: [Hecho con IA, Hecho con IA/Señalado, Hecho sin IA/Señalado]
+        pista: El primer dato reparte los trabajos. Los otros dos dicen qué hace el detector con cada grupo.
+        bien: Eso ya vale 0,25 en el examen, aunque luego te equivoques al calcular.
+      - tipo: caminos
+        puntos: 0.25
+        piso: total
+        pregunta: ¿Por qué caminos puede acabar un trabajo señalado? Márcalos todos.
+        suceso: Señalado
+        pista: El detector también señala trabajos hechos sin IA. Busca «Señalado» en las dos ramas.
+        bien: Dos caminos. Multiplicas dentro de cada uno y luego sumas.
+      - tipo: numero
+        puntos: 0.25
+        piso: total
+        pregunta: Calcula.
+        antes: "$[[ia]] \\cdot [[s]] + [[1-ia]] \\cdot [[f]] =$"
+        resultado: ia*s + (1-ia)*f
+        comprueba: P(Señalado)
+        errores:
+          - si: (s+f)/2
+            di: Has hecho la media. Solo valdría si hubiera tantos trabajos con IA como sin ella.
+            baja: total
+          - si: s+f
+            di: Has sumado los porcentajes sin contar cuántos trabajos hay de cada tipo.
+            baja: total
+          - si: ia*s
+            di: Ese es solo el camino de la IA. También se señalan trabajos hechos sin ella.
+            baja: total
+          - si: (1-ia)*f
+            di: Ese es solo el camino de los hechos sin IA. Falta el de la IA.
+            baja: total
+        pista: Primero los dos productos, después la suma. La calculadora ya lo hace en ese orden.
+        bien: "De cada 1000 trabajos señala, de media, [[1000*(ia*s+(1-ia)*f)|n]]."
+        resuelto: "$[[ia]] \\cdot [[s]] + [[1-ia]] \\cdot [[f]] = [[ia*s]] + [[(1-ia)*f]] = [[ia*s+(1-ia)*f]]$"
+  - letra: b
+    pregunta: El detector ha señalado un trabajo. ¿Qué probabilidad hay de que esté hecho con IA?
+    puntos: 0.75
+    pasos:
+      - tipo: elige
+        puntos: 0.25
+        piso: condicionada
+        pregunta: Ahora sabes seguro que está señalado. ¿Qué hay que dividir?
+        opciones:
+          - texto: Los de IA y señalados, entre todos los señalados
+            bien: true
+            di: Ese es el planteamiento, y ya puntúa. Los que no están señalados han salido del problema.
+          - texto: Los de IA y señalados, entre todos los trabajos
+            di: Los que no están señalados ya no cuentan. El total es más pequeño.
+          - texto: Los de IA y señalados, entre todos los de IA
+            di: Eso es al revés. De los de IA, cuántos señala, y ya te lo daban. Lo que sabes seguro es que está señalado.
+      - tipo: cuantos
+        puntos: 0.25
+        piso: bayes
+        pregunta: Imagina 1000 trabajos. ¿Cuántos señalados son de IA, y cuántos señalados hay en total?
+        arriba: {son: 1000*ia*s, comprueba: 1000*P(Hecho con IA y Señalado), nombre: de IA y señalados}
+        abajo: {son: 1000*(ia*s+(1-ia)*f), comprueba: 1000*P(Señalado), nombre: señalados en total}
+        errores:
+          - en: arriba
+            si: 1000*ia
+            di: Esos son todos los de IA, también los que el detector deja pasar. Cuenta solo los señalados.
+            baja: bayes
+          - en: arriba
+            si: 1000*(1-ia)*f
+            di: Esos son los señalados que estaban hechos sin IA. Arriba van los otros.
+          - en: abajo
+            si: 1000
+            di: Los 1000 son todos los trabajos. Este ya lo han señalado, así que cuenta solo los señalados.
+            baja: condicionada
+          - en: abajo
+            si: 1000*ia
+            di: Esos son los de IA. Abajo va lo que ya sabes, que está señalado.
+            baja: condicionada
+          - en: abajo
+            si: 1000*(1-ia)*f
+            di: Esos son solo los señalados hechos sin IA. Suma los otros.
+            baja: total
+        pista: "Hay [[1000*ia]] hechos con IA y [[1000*(1-ia)]] sin ella. Mira cuántos señala de cada grupo."
+        bien: Contar trabajos sirve para entenderlo. En la hoja del examen, las mismas cuentas van con probabilidades.
+        resuelto: "De IA y señalados, $[[1000*ia]] \\cdot [[s]] = [[1000*ia*s]]$. Hechos sin IA y señalados, $[[1000*(1-ia)]] \\cdot [[f]] = [[1000*(1-ia)*f]]$. En total, [[1000*(ia*s+(1-ia)*f)]]."
+      - tipo: numero
+        puntos: 0.25
+        piso: bayes
+        pregunta: Y eso, en probabilidad.
+        resultado: ia*s/(ia*s+(1-ia)*f)
+        comprueba: P(Hecho con IA|Señalado)
+        errores:
+          - si: s
+            di: Eso es al revés. De los hechos con IA, cuántos señala. Te preguntan, de los señalados, cuántos son de IA.
+            baja: bayes
+          - si: ia*s
+            di: Has dividido entre los 1000. El total son solo los señalados.
+            baja: condicionada
+          - si: (1-ia)*f/(ia*s+(1-ia)*f)
+            di: Esa es la probabilidad de que esté hecho sin IA. Es la otra parte.
+          - si: ia*s+(1-ia)*f
+            di: Esa es la probabilidad de que lo señale. Va abajo. Arriba van los de IA y señalados.
+        pista: "Divide [[1000*ia*s]] entre [[1000*(ia*s+(1-ia)*f)]]."
+        bien: Le has dado la vuelta a la pregunta. En el examen se llama Bayes.
+        resuelto: "$\\frac{[[1000*ia*s]]}{[[1000*(ia*s+(1-ia)*f)]]} [[ia*s/(ia*s+(1-ia)*f)|=]]$"
+palabra:
+  pregunta: ¿Qué frase del enunciado te avisaba de que el total cambiaba en el apartado b?
+  opciones:
+    - texto: «El detector ha señalado un trabajo»
+      bien: true
+      di: Es un dato seguro sobre el trabajo que tienes delante. Los que no lo cumplen salen de la cuenta. En el examen suele empezar por «Si…».
+    - texto: «¿Qué probabilidad hay…?»
+      di: Eso está en todas las preguntas. No te dice qué método usar.
+    - texto: «Eliges un trabajo al azar»
+      di: Eso es del apartado a. Al azar entre todos, sin saber nada más.
+redaccion:
+  - ["Llamo $I$ a «hecho con IA», $\\overline{I}$ a «hecho sin IA» y $S$ a «señalado». Los datos son $P(I) = [[ia]]$, $P(\\overline{I}) = [[1-ia]]$, $P(S \\mid I) = [[s]]$ y $P(S \\mid \\overline{I}) = [[f]]$.", 0.25]
+  - ["a) Por la probabilidad total, $P(S) = P(I) \\cdot P(S \\mid I) + P(\\overline{I}) \\cdot P(S \\mid \\overline{I})$.", 0.25]
+  - ["$P(S) = [[ia]] \\cdot [[s]] + [[1-ia]] \\cdot [[f]] = [[ia*s+(1-ia)*f]]$", 0.25]
+  - ["b) Por la fórmula de Bayes, $P(I \\mid S) = \\frac{P(I) \\cdot P(S \\mid I)}{P(S)}$.", 0.25]
+  - ["$P(I \\mid S) = \\frac{[[ia]] \\cdot [[s]]}{[[ia*s+(1-ia)*f]]} [[ia*s/(ia*s+(1-ia)*f)|=]]$", 0.5]

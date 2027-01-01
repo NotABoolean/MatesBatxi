@@ -1,0 +1,84 @@
+nombre: Todos los caminos
+tema: Probabilidad total
+planta: 2
+necesita: [arbol]
+idea: >-
+  A «llega tarde» se puede llegar por varios caminos. Dentro de cada camino multiplicas.
+  Entre un camino y otro, sumas.
+notacion: >-
+  En el examen se llama probabilidad total. Con dibujar el árbol ya te dan el planteamiento.
+figura:
+  tipo: caminos
+  modelo:
+    arbol:
+      - {rama: Almacén A, p: 0.3, luego: [{rama: Tarde, p: 0.1}, {rama: A tiempo, p: 0.9}]}
+      - {rama: Almacén B, p: 0.7, luego: [{rama: Tarde, p: 0.2}, {rama: A tiempo, p: 0.8}]}
+  suceso: Tarde
+  reto: ¿Qué paquetes llegan tarde? Marca todos los caminos que acaban en «Tarde».
+  logrado: 0,03 + 0,14 = 0,17. Dos caminos, una suma.
+ejemplo:
+  datos: {a: 0.6, s: 0.1, f: 0.25}
+  enunciado: >-
+    El [[a|%]] de los vuelos sale por la mañana y el resto por la tarde. Se retrasa el [[s|%]] de los de la mañana
+    y el [[f|%]] de los de la tarde. ¿Qué probabilidad hay de que un vuelo se retrase?
+  lineas:
+    - ["Camino de la mañana.", "$[[a]] \\cdot [[s]] = [[a*s]]$"]
+    - ["Camino de la tarde. El resto de [[a]] hasta 1 es [[1-a]].", "$[[1-a]] \\cdot [[f]] = [[(1-a)*f]]$"]
+    - ["Suma los caminos.", "$[[a*s]] + [[(1-a)*f]] = [[a*s+(1-a)*f]]$"]
+practicas:
+  guiada:
+    datos: {a: [0.3, 0.4, 0.6, 0.7], s: [0.7, 0.8, 0.9], f: [0.2, 0.3, 0.4]}
+    modelo:
+      arbol:
+        - {rama: Móvil, p: a, luego: [{rama: Contesta, p: s}, {rama: No contesta, p: 1-s}]}
+        - {rama: Ordenador, p: 1-a, luego: [{rama: Contesta, p: f}, {rama: No contesta, p: 1-f}]}
+    enunciado: >-
+      El [[a|%]] de los mensajes te llega al móvil y el resto al ordenador. Contestas el [[s|%]] de los del móvil
+      y el [[f|%]] de los del ordenador. Te llega un mensaje. ¿Qué probabilidad hay de que lo contestes?
+    hecho:
+      - "Camino del móvil: $[[a]] \\cdot [[s]] = [[a*s]]$"
+      - "Camino del ordenador: $[[1-a]] \\cdot [[f]] = [[(1-a)*f]]$"
+    pasos:
+      - tipo: numero
+        pregunta: Falta juntar los caminos.
+        resultado: a*s + (1-a)*f
+        comprueba: P(Contesta)
+        errores:
+          - si: a*s * (1-a)*f
+            di: Has multiplicado los dos caminos. Un mensaje llega por uno o por otro, nunca por los dos. Se suman.
+          - si: (s+f)/2
+            di: Has hecho la media de los dos porcentajes. Solo valdría si llegaran tantos al móvil como al ordenador.
+        pista: Son caminos distintos que acaban en el mismo sitio. Súmalos.
+        resuelto: "$[[a*s]] + [[(1-a)*f]] = [[a*s+(1-a)*f]]$"
+  sola:
+    datos: {a: [0.3, 0.4, 0.6, 0.7], s: [0.5, 0.6, 0.7], f: [0.75, 0.8, 0.9]}
+    modelo:
+      arbol:
+        - {rama: Mañana, p: a, luego: [{rama: Aprueba, p: s}, {rama: Suspende, p: 1-s}]}
+        - {rama: Noche, p: 1-a, luego: [{rama: Aprueba, p: f}, {rama: Suspende, p: 1-f}]}
+    enunciado: >-
+      En una academia, el [[a|%]] estudia por la mañana y el resto por la noche. De los de la mañana aprueba el [[s|%]].
+      De los de la noche suspende el [[1-f|%]]. Eliges a alguien al azar. ¿Qué probabilidad hay de que apruebe?
+    pasos:
+      - tipo: numero
+        pregunta: Todo tuyo. Ojo, un dato va del revés.
+        resultado: a*s + (1-a)*f
+        comprueba: P(Aprueba)
+        errores:
+          - si: a*s + (1-a)*(1-f)
+            di: El [[1-f|%]] de la noche son los que suspenden. Te piden los que aprueban, que son el resto, [[f]].
+          - si: (s+f)/2
+            di: Has hecho la media. Solo valdría si estudiara la misma gente por la mañana que por la noche.
+          - si: s+f
+            di: Has sumado los porcentajes sin contar cuánta gente hay en cada turno. Sale más de 1, o sea, más del 100 %.
+          - si: a*s
+            di: Ese es solo el camino de la mañana. También aprueba gente de noche.
+          - si: (1-a)*f
+            di: Ese es solo el camino de la noche. También aprueba gente por la mañana.
+          - si: a*f + (1-a)*s
+            di: Has cruzado las ramas. El [[s|%]] es de la mañana, que son el [[a|%]].
+        pista: Dibuja el árbol. Dos ramas para el turno y, de cada una, la de «aprueba». La de la noche es 1 − [[1-f]]. Multiplica cada camino y suma.
+        resuelto: "$[[a]] \\cdot [[s]] + [[1-a]] \\cdot [[f]] = [[a*s]] + [[(1-a)*f]] = [[a*s+(1-a)*f]]$"
+fuera:
+  nombre: "Marea Verde, Matemáticas I: probabilidad total (p. 424)"
+  url: https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas_I.pdf#page=424

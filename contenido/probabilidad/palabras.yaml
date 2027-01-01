@@ -1,0 +1,9 @@
+# El examen llega en catalán. Estas palabras deciden el método.
+- {ca: a l'atzar, es: al azar, haz: "Todos tienen la misma probabilidad. Casos que te sirven, entre todos."}
+- {ca: "si té, si ha sortit, sabent que", es: "si tiene, si ha salido, sabiendo que", haz: "Te dan un dato seguro. Cambia el total.", piso: condicionada}
+- {ca: "no té cap, sense cap", es: "no tiene ninguno, sin ninguno", haz: "El dato va del revés. Réstalo de 1.", piso: total}
+- {ca: almenys, es: al menos, haz: Cuenta lo contrario y resta de 1., piso: al-menos}
+- {ca: exactament, es: exactamente, haz: "Una manera, cuántas maneras hay, y multiplica.", piso: binomial}
+- {ca: independentment, es: independientemente, haz: Una vez no influye en otra. Multiplicas siempre el mismo número., piso: repetir}
+- {ca: sense reemplaçament, es: "sin devolver, sin reemplazo", haz: La segunda vez queda uno menos., piso: condicionada}
+- {ca: amb reemplaçament, es: "devolviendo, con reemplazo", haz: La segunda vez es igual que la primera., piso: repetir}

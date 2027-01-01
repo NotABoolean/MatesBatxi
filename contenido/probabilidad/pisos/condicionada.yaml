@@ -1,0 +1,110 @@
+nombre: De los que…
+tema: Probabilidad condicionada
+planta: 1
+necesita: [porcentaje]
+idea: >-
+  «De los días que llevas paraguas, ¿en cuántos llueve?» Ese «de los que» cambia el total.
+  Ya no cuentas todos los días: solo los de paraguas.
+notacion: >-
+  Se escribe $P(\text{llueve} \mid \text{paraguas})$. La P se lee «probabilidad de». La barra, «sabiendo que»,
+  y lo que va detrás es el nuevo total.
+figura:
+  tipo: mil
+  modo: filtro
+  a: Llueve
+  b: No llueve
+  si: Con paraguas
+  "no": Sin paraguas
+  datos: {pa: 0.2, sa: 0.9, sb: 0.05}
+  filtros:
+    todos: [Todos los días, "Llueve en [[1000*pa]] de 1000."]
+    si: [Solo con paraguas, "Llueve en [[1000*pa*sa]] de [[1000*(pa*sa+(1-pa)*sb)]]."]
+    a: [Solo cuando llueve, "Llevas paraguas en [[1000*pa*sa]] de [[1000*pa]]. Ojo, esta es otra pregunta."]
+  meta: si
+  reto: Quédate solo con los días de paraguas. ¿En cuántos llueve?
+  logrado: En [[1000*pa*sa]] de [[1000*(pa*sa+(1-pa)*sb)]]. Antes eran [[1000*pa]] de 1000. El tiempo no ha cambiado, has cambiado a quién miras.
+ejemplo:
+  datos: {n: 80, b: 50, ab: 20}
+  enunciado: >-
+    Un bar tiene [[n]] clientes. [[b]] piden café y, de esos, [[ab]] piden también tostada.
+    Eliges al azar a alguien que ha pedido café. ¿Qué probabilidad hay de que haya pedido tostada?
+  lineas:
+    - ["Busca lo que ya sabes: ha pedido café. Ese es el nuevo total.", "$[[b]]$"]
+    - ["De esos, cuenta los que te interesan: café y tostada.", "$[[ab]]$"]
+    - ["Divide.", "$P(\\text{tostada} \\mid \\text{café}) = \\frac{[[ab]]}{[[b]]} = [[ab/b]]$"]
+practicas:
+  guiada:
+    datos: {n: [200], b: [40, 50, 80, 100], ab: [10, 12, 16, 20, 30]}
+    modelo:
+      cuenta:
+        - [ab, Internet, Devuelve]
+        - [b-ab, Internet, Se lo queda]
+        - [n-b, Tienda]
+    enunciado: >-
+      De [[n]] clientes de una tienda, [[b]] compran por internet y, de esos, [[ab]] devuelven algo.
+      Eliges al azar a alguien que ha comprado por internet. ¿Qué probabilidad hay de que devuelva algo?
+    hecho:
+      - "Nuevo total, los que compran por internet: $[[b]]$"
+      - "De esos, devuelven algo: $[[ab]]$"
+    pasos:
+      - tipo: numero
+        pregunta: Falta dividir.
+        antes: "$\\frac{[[ab]]}{[[b]]} =$"
+        resultado: ab/b
+        comprueba: P(Devuelve|Internet)
+        errores:
+          - si: ab/n
+            di: Has dividido entre los [[n]]. Ya sabes que ha comprado por internet, así que el total son [[b]].
+          - si: b/n
+            di: Esa es la probabilidad de comprar por internet. Eso ya lo sabes seguro, no hay que adivinarlo.
+        pista: "Lo que te interesa arriba, [[ab]]. El nuevo total abajo, [[b]]."
+        resuelto: "$\\frac{[[ab]]}{[[b]]} [[ab/b|=]]$"
+  sola:
+    datos: {a: [30, 40, 50], b: [45, 60, 70], c: [10, 20], d: [15, 20, 30]}
+    modelo:
+      cuenta:
+        - [a, Cuota, Mañana]
+        - [b, Cuota, Tarde]
+        - [c, Pase, Mañana]
+        - [d, Pase, Tarde]
+    enunciado: >-
+      Así se reparte la gente de un gimnasio. Eliges al azar a alguien que viene por la tarde.
+      ¿Qué probabilidad hay de que pague cuota?
+    tabla:
+      columnas: [Mañana, Tarde]
+      filas:
+        Con cuota: [a, b]
+        Con pase de un día: [c, d]
+    pasos:
+      - tipo: cuantos
+        pregunta: Primero, cuántos de cuántos.
+        arriba: {son: b, comprueba: (a+b+c+d)*P(Cuota y Tarde), nombre: pagan cuota}
+        abajo: {son: b+d, comprueba: (a+b+c+d)*P(Tarde), nombre: vienen por la tarde}
+        errores:
+          - en: arriba
+            si: a+b
+            di: Esos son todos los que pagan cuota. Quédate solo con los de la tarde.
+          - en: arriba
+            si: d
+            di: Esos vienen por la tarde con pase de un día. Te piden los de cuota.
+          - en: abajo
+            si: a+b+c+d
+            di: Ese es todo el gimnasio. Viene por la tarde, así que el total es solo esa columna.
+          - en: abajo
+            si: a+b
+            di: Eso es al revés. Has cogido a los que pagan cuota, y lo que sabes es que viene por la tarde.
+        pista: Tapa la columna de la mañana. Con lo que queda, ¿cuántos hay y cuántos pagan cuota?
+        resuelto: "Por la tarde vienen $[[b]] + [[d]] = [[b+d]]$. De esos, pagan cuota [[b]]."
+      - tipo: numero
+        pregunta: Y eso, en probabilidad.
+        antes: "$\\frac{[[b]]}{[[b+d]]} =$"
+        resultado: b/(b+d)
+        comprueba: P(Cuota|Tarde)
+        errores:
+          - si: b/(a+b+c+d)
+            di: Has dividido entre todo el gimnasio. El total es solo la gente de la tarde, [[b+d]].
+        pista: Divide [[b]] entre [[b+d]].
+        resuelto: "$\\frac{[[b]]}{[[b+d]]} [[b/(b+d)|=]]$"
+fuera:
+  nombre: "Marea Verde, Matemáticas I: árboles y tablas (p. 415)"
+  url: https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/Matematicas_I.pdf#page=415

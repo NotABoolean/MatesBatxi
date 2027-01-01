@@ -1,0 +1,120 @@
+nombre: Los currículums
+planta: 3
+como: Se parece a los de junio de 2024 y septiembre de 2026.
+datos:
+  n: [4, 5, 6]
+  p: [0.1, 0.2, 0.25, 0.3, 0.4]
+modelo: {repite: {veces: n, acierto: p}}
+enunciado: >-
+  Mandas [[n]] currículums, cada uno a una empresa distinta. Cada empresa contesta con probabilidad [[p]],
+  y lo que hace una no influye en las demás.
+apuesta:
+  pregunta: ¿Qué probabilidad hay de que no te conteste nadie?
+  valor: (1-p)**n
+  comprueba: P(sale == 0)
+  remate: Silencio total el [[100*(1-p)**n|0]] % de las veces, y sin que hayas hecho nada mal. Son las cuentas, no eres tú.
+apartados:
+  - letra: a
+    pregunta: ¿Qué probabilidad hay de que no te conteste ninguna?
+    puntos: 0.75
+    pasos:
+      - tipo: numero
+        puntos: 0.25
+        piso: arbol
+        pregunta: Empieza por una sola. ¿Qué probabilidad hay de que una empresa no conteste?
+        resultado: 1-p
+        comprueba: 1 - p**1
+        errores:
+          - si: p
+            di: Esa es la de que conteste. Te piden lo contrario, lo que falta hasta 1.
+        pista: O contesta o no contesta. Las dos juntas suman 1.
+        resuelto: "$1 - [[p]] = [[1-p]]$"
+      - tipo: elige
+        puntos: 0.25
+        piso: repetir
+        pregunta: Y ahora las [[n]]. Lo que hace una no influye en las demás. ¿Qué cuenta haces?
+        opciones:
+          - texto: "$[[1-p]]^{[[n]]}$"
+            bien: true
+            di: Tiene que callar la primera, y la segunda, y así hasta la última. Se multiplica [[n]] veces.
+          - texto: "$[[n]] \\cdot [[1-p]]$"
+            di: Eso da [[n*(1-p)]]. Ninguna probabilidad pasa de 1, así que por ahí no es.
+          - texto: "$1 - [[p]]^{[[n]]}$"
+            di: Eso quita solo el caso en que contestan todas. Te piden que no conteste ninguna.
+      - tipo: numero
+        puntos: 0.25
+        piso: repetir
+        pregunta: Calcula.
+        antes: "$[[1-p]]^{[[n]]} =$"
+        resultado: (1-p)**n
+        comprueba: P(sale == 0)
+        errores:
+          - si: p**n
+            di: Has usado [[p]], que es contestar. Lo que se repite es no contestar, [[1-p]].
+            baja: repetir
+        pista: En una calculadora científica, [[1-p]], la tecla xʸ (o ^) y [[n]].
+        resuelto: "$[[1-p]]^{[[n]]} [[(1-p)**n|=]]$"
+  - letra: b
+    pregunta: ¿Y de que te contesten al menos dos?
+    puntos: 0.75
+    pasos:
+      - tipo: tira
+        puntos: 0.25
+        piso: al-menos
+        pregunta: Pueden contestarte desde 0 hasta [[n]] empresas. Marca los casos contrarios a «al menos dos».
+        hasta: n
+        suceso: sale < 2
+        cosas: respuestas
+        pista: «Al menos dos» es dos o más. ¿Qué queda fuera?
+        bien: Solo dos casos, 0 y 1. Es más corto calcular esos y restar.
+      - tipo: numero
+        puntos: 0.25
+        piso: binomial
+        pregunta: El 0 ya lo tienes. ¿Qué probabilidad hay de que conteste exactamente una?
+        resultado: n*p*(1-p)**(n-1)
+        comprueba: P(sale == 1)
+        errores:
+          - si: p*(1-p)**(n-1)
+            di: Esa es la de que conteste solo la primera. También puede ser solo la segunda, o la tercera. Son [[n]] maneras.
+            baja: binomial
+          - si: n*p
+            di: Has multiplicado [[n]] por [[p]]. Eso dice cuántas contestan de media. Faltan las que callan.
+            baja: binomial
+        pista: "Contesta una, [[p]], y callan [[n-1]], $[[1-p]]^{[[n-1]]}$. Multiplica todo eso por [[n]], porque puede contestar cualquiera."
+        resuelto: "$[[n]] \\cdot [[p]] \\cdot [[1-p]]^{[[n-1]]} [[n*p*(1-p)**(n-1)|=]]$"
+      - tipo: numero
+        puntos: 0.25
+        piso: al-menos
+        pregunta: Junta todo. ¿Cuál es la probabilidad de que contesten al menos dos?
+        antes: "$1 - P(\\text{ninguna}) - P(\\text{una}) =$"
+        resultado: 1-(1-p)**n-n*p*(1-p)**(n-1)
+        comprueba: P(sale >= 2)
+        errores:
+          - si: 1-(1-p)**n
+            di: Eso es al menos una. Falta quitar también el caso de exactamente una.
+            baja: al-menos
+          - si: (1-p)**n+n*p*(1-p)**(n-1)
+            di: Eso es lo contrario, cero o una. Te falta restarlo de 1.
+            baja: al-menos
+          - si: C(n,2)*p**2*(1-p)**(n-2)
+            di: Eso es exactamente dos. «Al menos dos» también incluye tres, cuatro y las que haya.
+            baja: al-menos
+        pista: "Resta de 1 las dos cosas, sin redondear antes de tiempo: [[(1-p)**n|4]] y [[n*p*(1-p)**(n-1)|4]]."
+        resuelto: "$1 - [[1-p]]^{[[n]]} - [[n]] \\cdot [[p]] \\cdot [[1-p]]^{[[n-1]]} [[1-(1-p)**n-n*p*(1-p)**(n-1)|=]]$"
+palabra:
+  pregunta: ¿Qué frase te dejaba usar el mismo [[1-p]] con todas las empresas?
+  opciones:
+    - texto: «Lo que hace una no influye en las demás»
+      bien: true
+      di: Quiere decir que son independientes. En el examen, en catalán, dirá «independentment».
+    - texto: «Al menos dos»
+      di: Esa te mandaba a contar lo contrario. Es buena pista, pero de otra cosa.
+    - texto: «Cada uno a una empresa distinta»
+      di: Que sean distintas no basta. Podrían copiarse. Lo importante es que no se influyan.
+redaccion:
+  - ["Llamo $X$ al número de empresas que contestan. Son independientes, así que $X$ sigue una binomial con $n = [[n]]$ y $p = [[p]]$. Cada una calla con probabilidad $1 - [[p]] = [[1-p]]$.", 0.25]
+  - ["a) Tienen que callar todas: $P(X = 0) = [[1-p]]^{[[n]]}$.", 0.25]
+  - ["$P(X = 0) [[(1-p)**n|=]]$", 0.25]
+  - ["b) «Al menos dos» se escribe $X \\geq 2$, y lo contrario es cero o una: $P(X \\geq 2) = 1 - P(X = 0) - P(X = 1)$.", 0.25]
+  - ["Puede contestar cualquiera de las [[n]], así que $P(X = 1) = [[n]] \\cdot [[p]] \\cdot [[1-p]]^{[[n-1]]} [[n*p*(1-p)**(n-1)|=]]$.", 0.25]
+  - ["$P(X \\geq 2) = 1 - [[1-p]]^{[[n]]} - [[n]] \\cdot [[p]] \\cdot [[1-p]]^{[[n-1]]} [[1-(1-p)**n-n*p*(1-p)**(n-1)|=]]$", 0.25]
